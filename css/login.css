@@ -1,0 +1,255 @@
+/* ============================================================
+   login.css — La Cabañita 2
+   Paleta tomada de la fachada y el salón:
+   bambú dorado, madera oscura, verde del muro vegetal y el rojo del letrero.
+   ============================================================ */
+:root {
+    --rojo: #c1272d;
+    --rojo-hover: #a11e24;
+    --bambu: #c8923c;
+    --madera: #2b1b11;
+    --bosque: #1f3d2e;
+    --papel: #fdfbf7;
+    --texto: #2a231c;
+    --texto-suave: #6a6055;
+    --borde: #d9d0c2;
+    --error: #a4161a;
+    --ok: #1f6b45;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: var(--texto);
+    background: var(--madera);
+    min-height: 100vh;
+}
+
+button, input, summary { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--bambu); outline-offset: 2px; }
+
+.login {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+/* ---------- Portada (foto del salón) ---------- */
+.portada {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(24px, 5vw, 64px);
+    background:
+        linear-gradient(to top, rgba(26, 14, 6, .92) 0%, rgba(26, 14, 6, .45) 45%, rgba(26, 14, 6, .1) 100%),
+        url("../img/salon.jpg") center / cover no-repeat;
+    color: #fff;
+}
+
+.portada__texto { max-width: 34rem; }
+
+/* El nombre imita el letrero: script rojo con contorno blanco */
+.marca {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 6.2vw, 5rem);
+    line-height: 1.1;
+    color: var(--rojo);
+    -webkit-text-stroke: 7px #fff;
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 rgba(0, 0, 0, .35);
+    margin-bottom: 18px;
+}
+
+.portada__lema {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 30rem;
+    margin-bottom: 20px;
+}
+
+.portada__lugar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: .9rem;
+    line-height: 1.5;
+    color: #f1e6d3;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .3);
+}
+.portada__lugar i { color: var(--bambu); margin-top: 4px; }
+
+/* ---------- Zona de acceso ---------- */
+.acceso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(24px, 4vw, 56px);
+    background: var(--papel);
+}
+
+.acceso__caja { width: 100%; max-width: 25.5rem; }
+
+.acceso__titulo { font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+.acceso__sub { color: var(--texto-suave); margin: 6px 0 26px; font-size: .95rem; }
+
+/* Pestañas */
+.pestanas { display: flex; border-bottom: 1px solid var(--borde); margin-bottom: 24px; }
+.tab {
+    flex: 1;
+    padding: 12px 8px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    font-weight: 500;
+    color: var(--texto-suave);
+}
+.tab:hover { color: var(--texto); }
+.tab.activa { color: var(--rojo); border-bottom-color: var(--rojo); font-weight: 600; }
+
+.oculto { display: none; }
+
+/* Campos */
+.campo { margin-bottom: 16px; }
+.campo label { display: block; font-size: .85rem; font-weight: 500; margin-bottom: 6px; }
+
+.grupo-input { position: relative; }
+.icono-input {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--texto-suave);
+    pointer-events: none;
+}
+.grupo-input input {
+    width: 100%;
+    height: 48px;
+    padding: 0 46px 0 42px;
+    background: #fff;
+    border: 1.5px solid var(--borde);
+    border-radius: 8px;
+    font-size: .95rem;
+    transition: border-color .15s, box-shadow .15s;
+}
+.grupo-input input::placeholder { color: #a39a8d; }
+.grupo-input input:hover { border-color: #bdb2a1; }
+.grupo-input input:focus {
+    outline: none;
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 3px rgba(193, 39, 45, .15);
+}
+
+.btn-ojo {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--texto-suave);
+}
+.btn-ojo:hover { color: var(--texto); }
+
+/* Enlaces que son botones */
+.link-texto {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    font-size: .85rem;
+    color: var(--rojo);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.link-texto:hover { color: var(--rojo-hover); }
+
+.opciones-password { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
+
+/* Mensajes */
+.mensaje-error {
+    min-height: 1.4em;
+    margin-bottom: 10px;
+    font-size: .85rem;
+    line-height: 1.4;
+    color: var(--error);
+}
+.mensaje-error.es-info { color: var(--texto-suave); }
+
+/* Botones principales */
+.btn-principal {
+    width: 100%;
+    height: 50px;
+    background: var(--rojo);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background .15s;
+}
+.btn-principal:hover { background: var(--rojo-hover); }
+.btn-principal:active { transform: translateY(1px); }
+
+.btn-google {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid var(--borde);
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background .15s, border-color .15s;
+}
+.btn-google:hover { background: #f6f1e8; border-color: #bdb2a1; }
+
+.divisor {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    color: var(--texto-suave);
+    font-size: .85rem;
+}
+.divisor::before, .divisor::after { content: ""; flex: 1; height: 1px; background: var(--borde); }
+
+/* Cuenta de demostración */
+.demo { margin-top: 18px; font-size: .85rem; color: var(--texto-suave); }
+.demo summary { cursor: pointer; padding: 4px 0; }
+.demo summary:hover { color: var(--texto); }
+.demo p { margin: 6px 0 4px; line-height: 1.5; }
+.demo strong { color: var(--texto); font-weight: 600; }
+
+.pie-acceso { margin-top: 26px; text-align: center; }
+.link-admin { color: var(--texto-suave); text-decoration: none; }
+.link-admin:hover { color: var(--texto); text-decoration: underline; }
+
+/* ---------- Celular y tablet ---------- */
+@media (max-width: 860px) {
+    .login { grid-template-columns: 1fr; min-height: 0; }
+
+    .portada {
+        min-height: 300px;
+        padding: 28px 22px 24px;
+    }
+    .marca { font-size: clamp(2.5rem, 12vw, 3.4rem); -webkit-text-stroke-width: 6px; margin-bottom: 12px; }
+    .portada__lema { font-size: .95rem; margin-bottom: 14px; }
+    .portada__lugar { font-size: .82rem; padding-top: 12px; }
+
+    .acceso { padding: 28px 20px 40px; align-items: flex-start; }
+    .acceso__caja { max-width: 30rem; }
+}
+
+@media (max-width: 400px) {
+    .portada { min-height: 260px; }
+    .portada__lema { display: none; }
+}

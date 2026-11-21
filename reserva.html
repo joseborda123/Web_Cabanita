@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/app.css"><title>Reservar mesa | La Cabañita 2</title></head>
+<body>
+<header class="cab" id="cab"></header>
+<main class="pagina">
+<div id="vista">
+<h1>Reserva tu mesa</h1>
+<p class="sub">Elige el día, la hora y cuántos van. Cada reserva dura 2 horas.</p>
+<div class="filtros-reserva">
+  <div class="campo"><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
+  <div class="campo"><label for="hora">Hora</label><select id="hora"></select></div>
+  <div class="campo"><label for="personas">Personas</label><input id="personas" type="number" min="1" max="8" value="2"></div>
+</div>
+<div class="leyenda"><span><i style="background:var(--ok)"></i>Disponible</span><span><i style="background:var(--rojo)"></i>Reservada</span><span><i style="background:var(--bambu)"></i>Muy pequeña para tu grupo</span></div>
+<div class="salon" id="salon" role="group" aria-label="Mesas del salón"></div>
+
+<form id="form-reserva" class="oculto" novalidate>
+  <h2 id="titulo-form"></h2>
+  <div class="grid2"><div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" required></div><div class="campo"><label for="tel">Teléfono</label><input id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="987654321" required></div></div>
+  <p class="mensaje-error" id="msg" role="alert"></p>
+  <button class="btn-principal" type="submit">Confirmar reserva</button>
+</form>
+</div>
+<div class="exito oculto" id="exito"><div class="sello" aria-hidden="true">✓</div><h1>Reserva confirmada</h1><p class="sub" id="exito-txt"></p><a class="btn-principal" href="menu.html">Ver la carta</a></div>
+</main>
+<script src="js/app.js"></script>
+<script src="js/reserva.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/app.css"><title>Finalizar pedido | La Cabañita 2</title></head>
+<body>
+<header class="cab" id="cab"></header>
+<main class="pagina">
+<div id="vista"><h1>Datos de entrega y pago</h1><p class="sub">Solo necesitamos esto para preparar y entregar tu pedido.</p>
+<div class="dos-col"><form id="form-pedido" novalidate>
+<fieldset class="campo"><legend>¿Cómo lo recibes?</legend><div class="opciones"><label class="opcion"><input type="radio" name="entrega" value="delivery" checked><span>Delivery</span></label><label class="opcion"><input type="radio" name="entrega" value="recojo"><span>Recojo en local</span></label></div></fieldset>
+<div class="grid2"><div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" required></div><div class="campo"><label for="tel">Teléfono</label><input id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="987654321" required></div></div>
+<div id="bloque-dir"><div class="campo"><label for="dir">Dirección</label><input id="dir" autocomplete="street-address" placeholder="Calle, número, manzana o lote"></div><div class="campo"><label for="ref">Referencia</label><input id="ref" placeholder="Frente a la plaza, casa verde..."></div></div>
+<fieldset class="campo"><legend>Método de pago</legend><div class="opciones"><label class="opcion"><input type="radio" name="pago" value="Efectivo" checked><span>Efectivo</span></label><label class="opcion"><input type="radio" name="pago" value="Yape"><span>Yape</span></label><label class="opcion"><input type="radio" name="pago" value="Plin"><span>Plin</span></label><label class="opcion"><input type="radio" name="pago" value="Tarjeta"><span>Tarjeta (al recibir)</span></label></div></fieldset>
+<div class="campo" id="bloque-efectivo"><label for="paga">¿Con cuánto pagas? (opcional)</label><input id="paga" type="number" min="0" step="0.5" placeholder="Para llevarte el vuelto exacto"></div>
+<p class="nota oculto" id="nota-digital">Te enviaremos el número para el pago por WhatsApp al confirmar tu pedido.</p>
+<div class="campo"><label for="obs">Indicaciones para la cocina (opcional)</label><textarea id="obs" rows="2" placeholder="Sin ají, sin cebolla..."></textarea></div>
+<p class="mensaje-error" id="msg" role="alert"></p><button class="btn-principal block" type="submit">Confirmar pedido</button></form>
+<aside class="resumen" aria-label="Resumen"><h2>Tu pedido</h2><div id="res"></div></aside></div></div>
+<div class="exito oculto" id="exito"><div class="sello" aria-hidden="true">✓</div><h1>Pedido recibido</h1><p class="sub" id="exito-txt"></p><a class="btn-principal" href="menu.html">Volver a la carta</a></div>
+</main>
+<script src="js/app.js"></script>
+<script src="js/checkout.js"></script>
+</body></html>

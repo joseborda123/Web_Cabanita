@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingresar | La Cabañita 2</title>
+    <meta name="description" content="Pide en La Cabañita 2, Nuevo Imperial. Sopa seca con carapulcra, arroz con pato, pollo al cilindro, caja china y más.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <main class="login">
+
+        <section class="portada" aria-label="La Cabañita 2">
+            <div class="portada__texto">
+                <h1 class="marca">La Cabañita 2</h1>
+                <p class="portada__lema">Sopa seca con carapulcra, arroz con pato, pollo al cilindro, caja china y mucho más, hechos en nuestro salón de bambú.</p>
+                <p class="portada__lugar">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    Nuevo Imperial, Centro Poblado Pueblo Nuevo de Conta
+                </p>
+            </div>
+        </section>
+
+        <section class="acceso">
+            <div class="acceso__caja">
+                <h2 class="acceso__titulo">Bienvenido</h2>
+                <p class="acceso__sub">Ingresa para ver la carta y hacer tu pedido.</p>
+
+                <div class="pestanas" role="tablist" aria-label="Acceso a tu cuenta">
+                    <button type="button" id="tab-login" class="tab activa" role="tab" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
+                    <button type="button" id="tab-registro" class="tab" role="tab" aria-selected="false" aria-controls="form-registro">Crear cuenta</button>
+                </div>
+
+                <form id="form-login" role="tabpanel" aria-labelledby="tab-login">
+                    <div class="campo">
+                        <label for="login-id">Correo o teléfono</label>
+                        <div class="grupo-input">
+                            <i class="fa-regular fa-user icono-input" aria-hidden="true"></i>
+                            <input type="text" id="login-id" name="usuario" autocomplete="username" placeholder="tucorreo@ejemplo.com" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="input-password-login">Contraseña</label>
+                        <div class="grupo-input">
+                            <i class="fa-solid fa-lock icono-input" aria-hidden="true"></i>
+                            <input type="password" id="input-password-login" name="clave" autocomplete="current-password" placeholder="Tu contraseña" required>
+                            <button type="button" id="btn-ver-pass-login" class="btn-ojo" aria-label="Mostrar contraseña" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="opciones-password">
+                        <button type="button" class="link-texto" id="link-olvido">Olvidé mi contraseña</button>
+                    </div>
+
+                    <p class="mensaje-error" id="msg-login" role="alert"></p>
+                    <button type="submit" class="btn-principal">Iniciar sesión</button>
+
+                    <details class="demo">
+                        <summary>Probar con una cuenta de demostración</summary>
+                        <p>Correo <strong>demo@eden.pe</strong> y contraseña <strong>123456</strong></p>
+                        <button type="button" class="link-texto" id="btn-demo">Completar los datos por mí</button>
+                    </details>
+                </form>
+
+                <form id="form-registro" class="oculto" role="tabpanel" aria-labelledby="tab-registro">
+                    <div class="campo">
+                        <label for="registro-nombre">Nombre completo</label>
+                        <div class="grupo-input">
+                            <i class="fa-regular fa-address-card icono-input" aria-hidden="true"></i>
+                            <input type="text" id="registro-nombre" name="nombre" autocomplete="name" placeholder="Como te llamamos al entregar" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="registro-id">Correo electrónico</label>
+                        <div class="grupo-input">
+                            <i class="fa-regular fa-envelope icono-input" aria-hidden="true"></i>
+                            <input type="email" id="registro-id" name="correo" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="input-password-registro">Crea una contraseña</label>
+                        <div class="grupo-input">
+                            <i class="fa-solid fa-lock icono-input" aria-hidden="true"></i>
+                            <input type="password" id="input-password-registro" name="clave-nueva" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+                            <button type="button" id="btn-ver-pass-registro" class="btn-ojo" aria-label="Mostrar contraseña" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="mensaje-error" id="msg-registro" role="alert"></p>
+                    <button type="submit" class="btn-principal">Crear cuenta</button>
+                </form>
+
+                <div class="divisor"><span>o</span></div>
+
+                <button type="button" class="btn-google" id="btn-google">
+                    <i class="fa-brands fa-google" aria-hidden="true"></i> Continuar con Google
+                </button>
+
+                <p class="pie-acceso">
+                    <button type="button" class="link-texto link-admin" id="link-admin">
+                        <i class="fa-solid fa-user-tie" aria-hidden="true"></i> Acceso administrador
+                    </button>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
