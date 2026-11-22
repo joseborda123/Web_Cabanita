@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/app.css"><title>Reservar mesa | La Cabañita 2</title></head>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="css/app.css"><title>Reservar mesa | La Cabañita 2</title></head>
 <body>
 <header class="cab" id="cab"></header>
 <main class="pagina">
 <div id="vista">
 <h1>Reserva tu mesa</h1>
-<p class="sub">Elige el día, la hora y cuántos van. Cada reserva dura 2 horas.</p>
+<p class="sub">Las mesas del segundo piso son solo para reservas. Elige el día, la hora y cuántos van; cada reserva dura 2 horas.</p>
 <div class="filtros-reserva">
   <div class="campo"><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
   <div class="campo"><label for="hora">Hora</label><select id="hora"></select></div>
-  <div class="campo"><label for="personas">Personas</label><input id="personas" type="number" min="1" max="8" value="2"></div>
+  <div class="campo"><label for="personas">Personas</label><input id="personas" type="number" min="1" max="10" value="2"></div>
 </div>
 <div class="leyenda"><span><i style="background:var(--ok)"></i>Disponible</span><span><i style="background:var(--rojo)"></i>Reservada</span><span><i style="background:var(--bambu)"></i>Muy pequeña para tu grupo</span></div>
-<div class="salon" id="salon" role="group" aria-label="Mesas del salón"></div>
+<div class="salon" id="salon" role="group" aria-label="Mesas del segundo piso"></div>
 
 <form id="form-reserva" class="oculto" novalidate>
   <h2 id="titulo-form"></h2>

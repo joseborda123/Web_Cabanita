@@ -3,10 +3,10 @@
 <body>
 <header class="cab" id="cab"></header>
 <main class="pagina">
-<form class="login-admin" id="form-admin"><h1>Acceso administrador</h1><p class="sub">Solo para el personal del restaurante.</p><div class="campo"><label for="a-id">Correo</label><input id="a-id" type="email" autocomplete="username" required></div><div class="campo"><label for="a-clave">Contraseña</label><input id="a-clave" type="password" autocomplete="current-password" required></div><p class="mensaje-error" id="a-msg" role="alert"></p><button class="btn-principal block" type="submit">Entrar</button><p class="nota" style="margin-top:16px">Demo: admin@cabanita.pe / admin123</p></form>
-<div id="panel" class="oculto"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h1>Panel de administración</h1><button class="link-texto" id="salir-admin">Cerrar panel</button></div><p class="sub">Gestiona la carta, revisa las ventas y controla las mesas del salón.</p>
-<div class="pestanas" role="tablist"><button class="tab" role="tab" data-v="carta" aria-selected="true">Carta</button><button class="tab" role="tab" data-v="ventas" aria-selected="false">Ventas</button><button class="tab" role="tab" data-v="mesas" aria-selected="false">Mesas</button></div>
-<section id="v-carta"></section><section id="v-ventas" class="oculto"></section><section id="v-mesas" class="oculto"></section></div>
+<h1>Panel de administración</h1>
+<p class="sub">Gestiona la carta, revisa el historial, controla las mesas y administra al personal.</p>
+<div class="pestanas" role="tablist"><button class="tab" role="tab" data-v="carta" aria-selected="true">Carta</button><button class="tab" role="tab" data-v="historial" aria-selected="false">Historial</button><button class="tab" role="tab" data-v="mesas" aria-selected="false">Mesas</button><button class="tab" role="tab" data-v="personal" aria-selected="false">Personal</button></div>
+<section id="v-carta"></section><section id="v-historial" class="oculto"></section><section id="v-mesas" class="oculto"></section><section id="v-personal" class="oculto"></section>
 </main>
 <script src="js/app.js"></script>
 <script src="js/admin.js"></script>

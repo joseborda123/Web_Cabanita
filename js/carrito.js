@@ -1,4 +1,4 @@
-Eden.requiereSesion(); Eden.cabecera('carrito.html');
+Eden.requiereSesion(); Eden.setModo(true); Eden.cabecera('carrito.html');
 function pintar() {
   const ls = Eden.lineas(), box = document.getElementById('contenido');
   if (!ls.length) { box.innerHTML = '<div class="vacio"><p>Tu carrito está vacío. Agrega algo rico de la carta.</p><a class="btn-principal" href="menu.html">Ver la carta</a></div>'; Eden.refrescarBadge(); return; }

@@ -1,4 +1,4 @@
-const ses = Eden.requiereSesion(); Eden.cabecera('');
+const ses = Eden.requiereSesion(); Eden.setModo(true); Eden.cabecera('');
 if (!Eden.lineas().length) location.replace('carrito.html');
 const f = document.getElementById('form-pedido'), $ = (id) => document.getElementById(id);
 const val = (n) => f.querySelector(`[name=${n}]:checked`).value;

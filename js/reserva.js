@@ -18,7 +18,7 @@ function horas() {
 
 function salon() {
   const f = $('fecha').value, h = $('hora').value, n = Math.max(1, +$('personas').value || 1);
-  $('salon').innerHTML = Eden.mesas().map((m) => {
+  $('salon').innerHTML = Eden.mesas().filter((m) => m.zona === 'reservas').map((m) => {
     const reservada = h && Eden.mesaReservada(m.id, f, h), chica = n > m.cap;
     const estado = reservada ? 'Reservada' : chica ? 'Muy pequeña' : 'Disponible';
     return `<button type="button" class="mesa-sel ${chica && !reservada ? 'chica' : ''}" data-mesa="${m.id}" aria-pressed="${elegida === m.id}" ${reservada || chica || !h ? 'disabled' : ''}><strong>Mesa ${m.id}</strong><small>${m.cap} personas</small><br><small>${estado}</small></button>`;
