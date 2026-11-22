@@ -61,12 +61,12 @@ const Eden = (() => {
     },
     iniciarSesion(u) { sessionStorage.removeItem('eden_modo'); guardar(K.s, u); },
     sesion: () => leer(K.s, null),
-    inicio: (rol) => INICIO[rol] || 'login.html',
-    cerrarSesion() { sessionStorage.removeItem('eden_modo'); localStorage.removeItem(K.s); location.href = 'login.html'; },
+    inicio: (rol) => INICIO[rol] || 'index.html',
+    cerrarSesion() { sessionStorage.removeItem('eden_modo'); localStorage.removeItem(K.s); location.href = 'index.html'; },
     /* Cada pantalla exige su rol; si no coincide, lleva al usuario a la suya */
     requiereRol(rol) {
       const s = api.sesion();
-      if (!s) { location.replace('login.html'); return null; }
+      if (!s) { location.replace('index.html'); return null; }
       if (s.rol !== rol) { location.replace(INICIO[s.rol]); return null; }
       return s;
     },
@@ -199,7 +199,7 @@ const Eden = (() => {
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarF(); });
       }
       document.getElementById('btn-pedido').onclick = () => { const on = !api.modoPedido(); api.setModo(on); api.aviso(on ? 'Pedido activado: ya puedes agregar platos' : 'Volviste al modo carta'); };
-      document.getElementById('btn-salir').onclick = () => (s ? api.cerrarSesion() : (location.href = 'login.html'));
+      document.getElementById('btn-salir').onclick = () => (s ? api.cerrarSesion() : (location.href = 'index.html'));
     },
     refrescarBadge() { const b = document.getElementById('badge'); if (b) b.textContent = api.cantidad(); },
     aviso(txt) {
