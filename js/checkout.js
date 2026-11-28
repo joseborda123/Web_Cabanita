@@ -16,13 +16,16 @@ f.addEventListener('change', resumen); resumen();
 
 f.addEventListener('submit', (e) => {
   e.preventDefault();
+  const boton = f.querySelector('button[type="submit"]');
+  if (boton.disabled) return;
+  boton.disabled = true;
   const d = { entrega: val('entrega'), pago: val('pago'), cliente: $('nombre').value.trim(), telefono: $('tel').value.trim(), direccion: $('dir').value.trim(), referencia: $('ref').value.trim(), paga: $('paga').value, obs: $('obs').value.trim(), usuario: ses.id };
   const errores = [];
   if (d.cliente.length < 3) errores.push(['nombre', 'Escribe tu nombre completo.']);
   if (!/^9\d{8}$/.test(d.telefono)) errores.push(['tel', 'Ingresa un celular de 9 dígitos que empiece con 9.']);
   if (d.entrega === 'delivery' && d.direccion.length < 5) errores.push(['dir', 'Escribe la dirección de entrega.']);
   f.querySelectorAll('input').forEach((i) => i.removeAttribute('aria-invalid'));
-  if (errores.length) { errores.forEach(([id]) => $(id).setAttribute('aria-invalid', 'true')); $(errores[0][0]).focus(); $('msg').textContent = errores[0][1]; return; }
+  if (errores.length) { errores.forEach(([id]) => $(id).setAttribute('aria-invalid', 'true')); $(errores[0][0]).focus(); $('msg').textContent = errores[0][1]; boton.disabled = false; return; }
   const p = Eden.crearPedido(d);
   $('vista').classList.add('oculto'); $('exito').classList.remove('oculto');
   $('exito-txt').textContent = `Tu código es ${p.codigo}. Total: ${Eden.dinero(p.total)}. ` + (d.entrega === 'delivery' ? 'Te llamaremos al llegar a tu dirección.' : 'Te avisaremos cuando esté listo para recoger.');

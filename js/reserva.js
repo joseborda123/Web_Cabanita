@@ -42,6 +42,8 @@ $('form-reserva').addEventListener('submit', (e) => {
   e.preventDefault();
   const d = { mesa: elegida, fecha: $('fecha').value, hora: $('hora').value, personas: +$('personas').value, cliente: $('nombre').value.trim(), telefono: $('tel').value.trim(), usuario: ses.id };
   $('msg').textContent = '';
+  if (!elegida) { $('msg').textContent = 'Selecciona una mesa disponible.'; return; }
+  if (!d.fecha || !d.hora) { $('msg').textContent = 'Selecciona una fecha y hora válidas.'; return; }
   if (d.cliente.length < 3) { $('msg').textContent = 'Escribe tu nombre completo.'; $('nombre').focus(); return; }
   if (!/^9\d{8}$/.test(d.telefono)) { $('msg').textContent = 'Ingresa un celular de 9 dígitos que empiece con 9.'; $('tel').focus(); return; }
   if (Eden.mesaReservada(d.mesa, d.fecha, d.hora)) { $('msg').textContent = 'Esa mesa acaba de ser reservada. Elige otra.'; elegida = null; salon(); return; }

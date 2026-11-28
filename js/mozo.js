@@ -29,8 +29,9 @@ const plato = (id) => Eden.menu().find((p) => p.id === id);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.m) { sel = +t.dataset.m; pintar(); return; }
+  if (!sel) return;
   if (t.dataset.add) { Eden.cuentaCambiar(sel, plato(+t.dataset.add), 1); pintar(); }
-  if (t.dataset.q) { if (t.dataset.d < 0 && !Eden.puedeEliminar()) return; Eden.cuentaCambiar(sel, plato(+t.dataset.q) || Eden.mesas().find((m) => m.id === sel).cuenta.find((l) => l.id === +t.dataset.q), +t.dataset.d); pintar(); }
+  if (t.dataset.q) { if (+t.dataset.d < 0 && !Eden.puedeEliminar()) return; Eden.cuentaCambiar(sel, plato(+t.dataset.q) || Eden.mesas().find((m) => m.id === sel).cuenta.find((l) => l.id === +t.dataset.q), +t.dataset.d); pintar(); }
   if (t.id === 'cobrar') { const r = Eden.cerrarMesa(sel, pago); Eden.aviso(`${r.codigo} cobrada · ${S(r.total)}`); pintar(); }
   if (t.id === 'anular' && Eden.puedeEliminar() && confirm('¿Anular todo el pedido de esta mesa?')) { Eden.cerrarMesa(sel, null); Eden.aviso('Pedido anulado'); pintar(); }
 });

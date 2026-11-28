@@ -59,8 +59,18 @@ const Eden = (() => {
       if (us.some((x) => x.id === norm(id))) return false;
       us.push({ id: norm(id), nombre: nombre.trim(), clave, rol: 'mozo', puedeEliminar: false }); guardar(K.u, us); return true;
     },
-    iniciarSesion(u) { sessionStorage.removeItem('eden_modo'); guardar(K.s, u); },
-    sesion: () => leer(K.s, null),
+    iniciarSesion(u) {
+      const anterior = api.sesion();
+      if (!anterior || anterior.id !== u.id) api.vaciar();
+      sessionStorage.removeItem('eden_modo');
+      guardar(K.s, { id: u.id, nombre: u.nombre, rol: u.rol || 'cliente' });
+    },
+    sesion() {
+      const s = leer(K.s, null);
+      if (!s) return null;
+      if (!s.rol) { s.rol = 'cliente'; guardar(K.s, s); }
+      return s;
+    },
     inicio: (rol) => INICIO[rol] || 'index.html',
     cerrarSesion() { sessionStorage.removeItem('eden_modo'); localStorage.removeItem(K.s); location.href = 'index.html'; },
     /* Cada pantalla exige su rol; si no coincide, lleva al usuario a la suya */
@@ -120,11 +130,15 @@ const Eden = (() => {
     guardarMesas: (t) => guardar(K.t, t),
     totalMesa: (m) => m.cuenta.reduce((a, l) => a + l.precio * l.n, 0),
     cuentaCambiar(mid, plato, delta) {
-      const t = api.mesas(), m = t.find((x) => x.id === mid), l = m.cuenta.find((x) => x.id === plato.id);
+      if (!mid || !plato) return false;
+      const t = api.mesas(), m = t.find((x) => x.id === mid);
+      if (!m) return false;
+      const l = m.cuenta.find((x) => x.id === plato.id);
       if (l) l.n += delta; else if (delta > 0) m.cuenta.push({ id: plato.id, nombre: plato.nombre, precio: plato.precio, n: delta });
       m.cuenta = m.cuenta.filter((x) => x.n > 0);
-      if (m.cuenta.length) { m.estado = 'ocupada'; m.mozo = m.mozo || api.sesion().nombre; }
+      if (m.cuenta.length) { m.estado = 'ocupada'; m.mozo = m.mozo || (api.sesion() ? api.sesion().nombre : ''); }
       api.guardarMesas(t);
+      return true;
     },
     /* Cierra la cuenta de una mesa: con pago = cobrada, sin pago = anulada. Queda en el historial. */
     cerrarMesa(mid, pago) {
