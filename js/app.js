@@ -93,7 +93,14 @@ const Eden = (() => {
       const m = leer(K.m, null);
       if (!m) { guardar(K.m, MENU); return MENU.map((x) => ({ ...x })); }
       let cambio = false;
-      m.forEach((p) => { if (p.img === undefined) { const d = MENU.find((x) => x.id === p.id); p.img = d ? d.img : ''; cambio = true; } });
+      m.forEach((p) => {
+        const semilla = MENU.find((x) => x.id === p.id);
+        if (p.img === undefined) { p.img = semilla ? semilla.img : ''; cambio = true; }
+        if (p.id === 4 && p.img === 'img/pollo-al-cilindro-entero.jpg') {
+          p.img = 'img/pollo-al_cilindro_entero.jpg';
+          cambio = true;
+        }
+      });
       if (cambio) guardar(K.m, m);
       return m;
     },
