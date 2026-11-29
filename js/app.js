@@ -14,7 +14,7 @@ const Eden = (() => {
     { id: 1, img: 'img/sopaseca-carapulcra.jpg', nombre: 'Sopa seca con carapulcra', cat: 'Platos de fondo', precio: 18, desc: 'Fideos en salsa de ají, con carapulcra de papa seca y maní.', activo: true },
     { id: 2, img: 'img/arroz-con-pato.jpg', nombre: 'Arroz con pato', cat: 'Platos de fondo', precio: 22, desc: 'Pato guisado en culantro y cerveza negra, con salsa criolla.', activo: true },
     { id: 3, img: 'img/pollo-al-cilindro.jpg', nombre: 'Pollo al cilindro (1/4)', cat: 'Pollo y parrilla', precio: 16, desc: 'Cuarto de pollo dorado al cilindro, papas y ensalada.', activo: true },
-    { id: 4, img: 'img/pollo-al-cilindro-entero.jpg', nombre: 'Pollo al cilindro entero', cat: 'Pollo y parrilla', precio: 58, desc: 'Pollo entero con papas fritas, ensalada y cremas.', activo: true },
+    { id: 4, img: 'img/pollo-al_cilindro_entero.jpg', nombre: 'Pollo al cilindro entero', cat: 'Pollo y parrilla', precio: 58, desc: 'Pollo entero con papas fritas, ensalada y cremas.', activo: true },
     { id: 5, img: 'img/caja-china.jpg', nombre: 'Caja china (porción)', cat: 'Pollo y parrilla', precio: 28, desc: 'Cerdo cocido lento en caja china, camote y salsa criolla.', activo: true },
     { id: 6, img: 'img/chicha-morada.jpg', nombre: 'Chicha morada (jarra)', cat: 'Bebidas', precio: 12, desc: 'Jarra de 1 litro, hecha en casa.', activo: true },
     { id: 7, img: 'img/limonada-frozen.jpg', nombre: 'Limonada frozen', cat: 'Bebidas', precio: 8, desc: 'Vaso grande con hierbabuena.', activo: true }
